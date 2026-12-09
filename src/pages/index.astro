@@ -66,6 +66,46 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
+	<section class="evento evento--alterno" aria-labelledby="titulo-nochevieja">
+		<div class="collage-evento frame-forja">
+			<a href="/eventos/nochevieja/" aria-label="Ver los detalles de Nochevieja Fraguera">
+				<img src="/nochevieja-fraguera.png" alt="Ilustración de Nochevieja Fraguera: una invitada se prepara para las campanadas" loading="lazy" class="evento-img-unica evento-img-nochevieja" />
+			</a>
+		</div>
+		<div class="text-col-evento panel-forja panel-forja--riveted">
+			<div class="evento-header">
+				<img src="/VectLogoF47.webp" alt="Logo Fragua47" class="evento-logo" width="300" height="343" />
+				<p class="pre-titulo">— próxima fiesta —</p>
+			</div>
+			<h3 id="titulo-nochevieja">NOCHEVIEJA FRAGUERA</h3>
+			<hr class="linea" />
+			<p class="cuerpo">12 uvas, 12 campanadas… ¡y 12 azotes! Despidamos el año con una cuenta atrás de alto impacto.</p>
+			<div class="datos-evento">
+				<div class="dato-fila">
+					<span class="dato-label">Fecha</span>
+					<span class="dato-valor">31 de diciembre de 2026 · 21:00</span>
+				</div>
+				<div class="dato-fila">
+					<span class="dato-label">Entrada</span>
+					<span class="dato-valor">30 €</span>
+				</div>
+				<div class="dato-fila">
+					<span class="dato-label">Dress code</span>
+					<span class="dato-valor">Fetish o elegante</span>
+				</div>
+				<div class="dato-fila">
+					<span class="dato-label">Lugar</span>
+					<span class="dato-valor">Se indicará al confirmar asistencia</span>
+				</div>
+			</div>
+			<hr class="linea" />
+			<div class="footer-card">
+				<a href="/eventos/nochevieja/" class="btn-forja btn-forja--outline">Ver evento</a>
+				<button class="btn-inscribete btn-forja" id="btn-inscribete-nochevieja">Inscríbete ⚒</button>
+			</div>
+		</div>
+	</section>
+
 	<section class="banner-socio panel-forja panel-forja--riveted">
 		<div class="banner-socio-cabecera">
 			<img src="/forjaSocios.webp" alt="Colabora con Fragua47" class="banner-socio-img frame-forja" loading="lazy" width="1200" height="655" />
@@ -89,7 +129,7 @@ import Layout from '../layouts/Layout.astro';
 				<h4>Inscripción</h4>
 				<span class="doc-sello">⚒</span>
 			</div>
-			<p class="doc-sub">— BINGO NAVIDEÑO · Fragua47 —</p>
+			<p class="doc-sub" id="inscripcion-evento">— BINGO NAVIDEÑO · Fragua47 —</p>
 			<hr class="doc-linea" />
 			<div class="form-exito" id="inscripcion-exito">
 				<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -125,10 +165,21 @@ import Layout from '../layouts/Layout.astro';
 
 <script is:inline>
 	const btn     = document.getElementById('btn-inscribete');
+	const btnNochevieja = document.getElementById('btn-inscribete-nochevieja');
 	const overlay = document.getElementById('modal-overlay');
 	const cerrar  = document.getElementById('modal-cerrar');
+	const etiquetaEvento = document.getElementById('inscripcion-evento');
+	let eventoSeleccionado = 'bingo-navideno';
+	const abrirInscripcion = (evento, nombre) => {
+		eventoSeleccionado = evento;
+		etiquetaEvento.textContent = `— ${nombre} · Fragua47 —`;
+		document.getElementById('form-inscripcion').style.display = '';
+		document.getElementById('inscripcion-exito').style.display = 'none';
+		overlay.classList.add('abierto');
+	};
 
-	btn?.addEventListener('click', () => overlay.classList.add('abierto'));
+	btn?.addEventListener('click', () => abrirInscripcion('bingo-navideno', 'BINGO NAVIDEÑO'));
+	btnNochevieja?.addEventListener('click', () => abrirInscripcion('nochevieja-fraguera', 'NOCHEVIEJA FRAGUERA'));
 	cerrar?.addEventListener('click', () => overlay.classList.remove('abierto'));
 	overlay?.addEventListener('click', (e) => {
 		if (e.target === overlay) overlay.classList.remove('abierto');
@@ -149,9 +200,10 @@ import Layout from '../layouts/Layout.astro';
 		const correo  = document.getElementById('correo-evento').value.trim();
 		const alias   = document.getElementById('alias-evento').value.trim();
 		const fetlife = document.getElementById('fetlife-evento').value.trim();
-		const res = await fetch('/api/inscripcion', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ correo, alias, fetlife }) });
+		const res = await fetch('/api/inscripcion', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ correo, alias, fetlife, evento: eventoSeleccionado }) });
 		if (res.ok) {
 			form.style.display = 'none';
+			form.reset();
 			const exito = document.getElementById('inscripcion-exito');
 			exito.style.display = 'flex';
 		} else {
@@ -253,6 +305,11 @@ import Layout from '../layouts/Layout.astro';
 		align-items: stretch;
 		margin: 0 auto 1rem;
 	}
+
+	.evento--alterno .collage-evento { grid-column: 1; grid-row: 1; min-height: 240px; }
+	.evento--alterno .text-col-evento { grid-column: 2; grid-row: 1; }
+	.evento--alterno .collage-evento a { display: block; width: 100%; height: 100%; }
+	.evento--alterno .evento-img-nochevieja { object-position: 55% center; }
 
 	.collage-evento {
 		height: 100%;
@@ -686,6 +743,10 @@ import Layout from '../layouts/Layout.astro';
 			margin: 1.5rem auto;
 			gap: 1.5rem;
 		}
+		.evento--alterno .collage-evento,
+		.evento--alterno .text-col-evento { grid-column: 1; }
+		.evento .collage-evento { grid-row: 1; }
+		.evento .text-col-evento { grid-row: 2; }
 		.fila-campos { grid-template-columns: 1fr; }
 		.modal-documento { margin: 1rem; }
 	}

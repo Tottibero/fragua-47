@@ -152,7 +152,7 @@ import Layout from '../../layouts/Layout.astro';
 		const correo  = document.getElementById('correo-evento').value.trim();
 		const alias   = document.getElementById('alias-evento').value.trim();
 		const fetlife = document.getElementById('fetlife-evento').value.trim();
-		const res = await fetch('/api/inscripcion', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ correo, alias, fetlife }) });
+		const res = await fetch('/api/inscripcion', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ correo, alias, fetlife, evento: 'bingo-navideno' }) });
 		if (res.ok) {
 			msg.className = 'form-msg ok';
 			msg.textContent = '¡Inscripción enviada! Te confirmamos pronto.';

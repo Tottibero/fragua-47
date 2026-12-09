@@ -3,8 +3,14 @@ export async function onRequestPost({ request, env }) {
   const correo  = data.correo?.toString().trim();
   const alias   = data.alias?.toString().trim();
   const fetlife = data.fetlife?.toString().trim() || '—';
+  const eventos = {
+    'bingo-navideno': 'Bingo Navideño',
+    'nochevieja-fraguera': 'Nochevieja Fraguera',
+  };
+  const eventoId = data.evento?.toString().trim();
+  const evento = eventoId ? eventos[eventoId] : 'Evento sin especificar';
 
-  if (!correo || !alias) {
+  if (!correo || !alias || (eventoId && !evento)) {
     return new Response(JSON.stringify({ error: 'Faltan campos obligatorios' }), { status: 400 });
   }
 
@@ -18,8 +24,8 @@ export async function onRequestPost({ request, env }) {
       from:     'Fragua47 <noreply@fragua47.org>',
       to:       'contacto@fragua47.org',
       reply_to: correo,
-      subject:  `Inscripción evento · ${alias}`,
-      text:     `Alias: ${alias}\nCorreo: ${correo}\nFetLife: ${fetlife}`,
+      subject:  `Inscripción · ${evento} · ${alias}`,
+      text:     `Evento: ${evento}\nAlias: ${alias}\nCorreo: ${correo}\nFetLife: ${fetlife}`,
     }),
   });
 

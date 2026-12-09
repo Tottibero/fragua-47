@@ -16,6 +16,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://fragua47.org/eventos/nochevieja/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://fragua47.org/hazte-socio/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

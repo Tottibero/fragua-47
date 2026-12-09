@@ -119,7 +119,7 @@ import Layout from '../layouts/Layout.astro';
 		const correo  = document.getElementById('correo-evento').value.trim();
 		const alias   = document.getElementById('alias-evento').value.trim();
 		const fetlife = document.getElementById('fetlife-evento').value.trim();
-		const res = await fetch('/api/inscripcion', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ correo, alias, fetlife }) });
+		const res = await fetch('/api/inscripcion', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ correo, alias, fetlife, evento: 'bingo-navideno' }) });
 		if (res.ok) {
 			msg.className = 'form-msg ok';
 			msg.textContent = '¡Inscripción enviada! Te confirmamos pronto.';
@@ -140,7 +140,7 @@ import Layout from '../layouts/Layout.astro';
 		{ year: 2026, month: 8,  day: 26, nombre: 'Día de Petplay' },
 		{ year: 2026, month: 9,  day: 24, nombre: 'Halloween en la Fragua' },
 		{ year: 2026, month: 11, day: 19, nombre: 'Bingo Navideño' },
-		{ year: 2026, month: 11, day: 31, nombre: 'Nochevieja Fraguera' },
+		{ year: 2026, month: 11, day: 31, nombre: 'Nochevieja Fraguera', href: '/eventos/nochevieja/' },
 	];
 
 	const MESES = MESES_FULL;
@@ -184,9 +184,10 @@ import Layout from '../layouts/Layout.astro';
 		} else {
 			agenda.innerHTML = mesEventos.map(e => {
 				const isPast = new Date(curYear, curMonth, e.day) < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+				const nombre = e.href ? `<a href="${e.href}" class="agenda-enlace">${e.nombre}</a>` : e.nombre;
 				return `<li class="${isPast ? 'pasado' : ''}">
 					<span class="agenda-fecha">${String(e.day).padStart(2,'0')} ${MESES[curMonth].slice(0,3)}</span>
-					<span class="agenda-nombre">${e.nombre}</span>
+					<span class="agenda-nombre">${nombre}</span>
 				</li>`;
 			}).join('');
 		}
@@ -211,6 +212,7 @@ import Layout from '../layouts/Layout.astro';
 		lista.innerHTML = EVENTOS.map((e, i) => {
 			const isPast = new Date(e.year, e.month, e.day) < todayMidnight;
 			const isNext = i === futuroIdx;
+			const nombre = e.href ? `<a href="${e.href}" class="prox-enlace">${e.nombre}</a>` : e.nombre;
 			return `<li class="prox-item${isPast ? ' prox-pasado' : ''}${isNext ? ' prox-next' : ''}">
 				<div class="prox-sello">
 					<span class="prox-dia">${e.day}</span>
@@ -218,7 +220,7 @@ import Layout from '../layouts/Layout.astro';
 				</div>
 				<div class="prox-pivot">⚒</div>
 				<div class="prox-info">
-					<span class="prox-nombre">${e.nombre}</span>
+					<span class="prox-nombre">${nombre}</span>
 					${isPast ? '<span class="prox-check">✓</span>' : ''}
 					${isNext ? '<span class="prox-badge">próxima</span>' : ''}
 				</div>
@@ -581,6 +583,10 @@ import Layout from '../layouts/Layout.astro';
 		font-size: 0.63rem;
 		color: #2a1208;
 	}
+	.agenda-enlace,
+	.prox-enlace { color: inherit; text-decoration-color: rgba(106,48,16,0.45); text-underline-offset: 2px; }
+	.agenda-enlace:hover,
+	.prox-enlace:hover { color: #b44814; }
 
 	.agenda li.pasado .agenda-fecha,
 	.agenda li.pasado .agenda-nombre {
